@@ -1,5 +1,6 @@
 node_modules/
-theme/dist/
+# theme/dist/ É versionado (a produção puxa o tema do git e não roda build); só o sourcemap do watch fica de fora
+theme/dist/*.map
 
 # Banco SQLite do Playground: VERSIONADO, todo dev parte do mesmo banco (ver "Banco de dados"
 # no README). Só o transitório fica de fora; um banco em modo WAL não deve ser commitado

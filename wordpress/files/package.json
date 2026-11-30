@@ -14,7 +14,7 @@
     "build:js": "node esbuild.mjs",
     "build:css": "tailwindcss -i src/css/main.css -o theme/dist/main.css --minify",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check . && prettier --check \"theme/**/*.php\"",
+    "lint": "biome check . && prettier --check \"theme/**/*.php\" && node scripts/check-dist.mjs",
     "format": "biome check --write . && prettier --write \"theme/**/*.php\"",
     "dev:wp": "node scripts/dev-wp.mjs --port 9400",
     "db:check": "node scripts/db-check.mjs",

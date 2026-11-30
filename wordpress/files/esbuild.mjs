@@ -4,7 +4,7 @@ const watch = process.argv.includes('--watch');
 
 const ctx = await esbuild.context({
   entryPoints: ['src/ts/main.ts'],
-  outdir: 'theme/dist',
+  outdir: process.env.DIST_OUT ?? 'theme/dist', // DIST_OUT: usado pelo scripts/check-dist.mjs
   bundle: true,
   format: 'esm',
   target: 'es2022',

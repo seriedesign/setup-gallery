@@ -1,0 +1,5 @@
+#!/bin/sh
+# O rebase também passa pelo merge=dist (theme/dist/ fica com a main), mas não roda o
+# post-merge: sem regerar aqui, o CSS/JS da branch some do dist em silêncio.
+[ "$1" = rebase ] && exec "$(dirname "$0")/post-merge"
+exit 0

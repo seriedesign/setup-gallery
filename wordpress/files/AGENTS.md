@@ -6,7 +6,7 @@ Instruções para agentes de IA (Claude Code e similares) neste repositório.
 
 Tema **WordPress** de {{nome}}, mantido pela **Série A**. A fonte de CSS/JS fica em `src/` e o build sai em `theme/dist/`. Leia o [README](README.md) para os comandos.
 
-- Nunca edite `theme/dist/*` à mão: é gerado por `npm run build`. Edite em `src/`.
+- Nunca edite `theme/dist/*` à mão: é gerado por `npm run build`. Edite em `src/`. O `dist` **é commitado** (a produção puxa o tema do git e não roda build): depois de mexer em `src/`, rode `npm run build` e commite o `dist` junto. Em merge ele fica com a versão da main (`merge=dist`) e o hook `post-merge` o regera; `npm run lint` reprova `dist` fora de sincronia.
 - O JS sai como ESM: enfileire com `wp_enqueue_script_module`, não `wp_enqueue_script`.
 - Não adicione webpack, Vite, Babel ou `@wordpress/scripts`. O build é `esbuild.mjs` + Tailwind CLI.
 - Depois de mexer em `src/`, rode `npm run lint`, `npm run typecheck` e `npm run build` e confirme que terminam sem erro.
