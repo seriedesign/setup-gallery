@@ -30,8 +30,15 @@ Se a porta 9400 estiver ocupada (outro Playground aberto), troque o `--port` do 
 ```
 src/css/main.css   entrada do Tailwind (tokens em @theme)
 src/ts/main.ts     entrada do JS (sai como ESM)
-theme/             o tema; theme/dist/ é gerado pelo build e não vai para o git
+theme/             o tema; theme/dist/ é gerado pelo build e VAI para o git (ver abaixo)
 ```
+
+## theme/dist/ no git
+
+A produção puxa o tema direto do git (WP Puller) e não roda build, então `theme/dist/` fica commitado. Rode `npm run build` e commite o `dist` junto com a mudança em `src/`. Nunca edite o `dist` à mão.
+
+- **Merge:** o `dist` é minificado, e duas branches que mexam em CSS ou JS sempre conflitam nele. O `.gitattributes` (`merge=dist`) faz o merge ficar com a versão da main sem parar em conflito, e o hook `.githooks/post-merge` regera o `dist` na sequência; commite o resultado (`build: regenera o dist após o merge`). O `npm ci` liga o driver; se clonou sem ele, rode `node scripts/instalar-hooks.mjs`.
+- **`npm run lint`** roda o `scripts/check-dist.mjs` e reprova se o `dist` não bate com o `src/`. Merge feito no GitHub não roda hook, então é ele que pega o `dist` atrasado.
 
 ## Banco de dados
 

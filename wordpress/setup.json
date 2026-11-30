@@ -52,7 +52,9 @@
     "scripts/credenciais-db.mjs": "substituir",
     "scripts/db-check.mjs": "substituir",
     "scripts/instalar-hooks.mjs": "so-se-ausente",
+    "scripts/check-dist.mjs": "so-se-ausente",
     ".githooks/pre-commit": "so-se-ausente",
+    ".githooks/post-merge": "so-se-ausente",
     ".env.example": "so-se-ausente"
   },
   "mesclar": {
@@ -64,13 +66,13 @@
       "allowScripts"
     ],
     ".gitignore": [
-      "linhas que faltarem (inclui db/**/*.sqlite-wal, -shm, -journal e db/*.lock, .env, .env.* e !.env.example; o db/ NÃO é ignorado, é versionado)"
+      "linhas que faltarem (inclui db/**/*.sqlite-wal, -shm, -journal e db/*.lock, .env, .env.* e !.env.example; o db/ NÃO é ignorado, é versionado; theme/dist/ também é versionado, só theme/dist/*.map fica ignorado: se o projeto tem theme/dist/ ignorado, troque por theme/dist/*.map)"
     ],
     "blueprint.json": [
       "steps: acrescentar só os que faltarem (installPlugin all-in-one-wp-migration e installPlugin do WP Puller, resource url https://github.com/codician-team/wp-puller/releases/latest/download/wp-puller.zip); nunca mexa nos steps que o projeto já tem nem remova o login"
     ],
     ".gitattributes": [
-      "linhas que faltarem (inclui *.sqlite binary); nunca apague as regras que o projeto já tem (ex.: merge=dist)"
+      "linhas que faltarem (inclui *.sqlite binary e theme/dist/** merge=dist -diff); nunca apague as regras que o projeto já tem"
     ]
   },
   "build_antigo": [
@@ -100,6 +102,7 @@
     "O login do dev:wp vem do .env (WP_ADMIN_USER e WP_ADMIN_PASSWORD; modelo em .env.example, o dev copia para .env): scripts/dev-wp.mjs recusa subir sem eles. O login: true do blueprint não serve com senha própria, porque vira um passo que roda primeiro com admin/password; o script o remove e põe um passo login depois de gravar a senha. Se o projeto versionar o db/, o login precisa voltar ao neutro ao parar (ver wordpress-reis-office: scripts/credenciais-db.mjs e db:check). Conflito em db/ = ficar com o do remoto e refazer a edição. Teste e diagnóstico rodam numa cópia de db/, em outra porta.",
     "No Git Bash do Windows, dev:wp só funciona com MSYS_NO_PATHCONV=1 (senão /wordpress vira um caminho do Windows).",
     "A porta 9400 do dev:wp é fixa: com outro Playground aberto dá EADDRINUSE; troque o --port.",
+    "theme/dist/ é VERSIONADO: a produção puxa o tema do git pelo WP Puller e não roda build. Como é minificado, branches em paralelo conflitam nele; por isso o .gitattributes tem theme/dist/** merge=dist -diff, o scripts/instalar-hooks.mjs liga o driver (merge.dist.driver, fica com a origin/main), o .githooks/post-merge regera o build e o scripts/check-dist.mjs (no lint) reprova dist fora de sincronia, já que merge pelo GitHub não roda hook. Em projeto que já tem instalar-hooks.mjs, acrescente só as linhas do driver (ver wordpress-reis-office: .gitattributes e scripts/instalar-hooks.mjs). O esbuild.mjs aceita DIST_OUT para o check gerar fora de theme/dist/; se o projeto tem outros entry points, o check-dist precisa listá-los em ARQUIVOS. No primeiro build de um projeto novo, commite theme/dist/.",
     "functions.php usa filemtime nos arquivos de dist/: rode npm run build antes de ativar o tema, senão vira warning.",
     "main.js sai como ESM: enfileire com wp_enqueue_script_module, não wp_enqueue_script.",
     "O tema base de projeto vazio já traz search.php e 404.php (sem eles /?s= cai no index.php e a busca parece quebrada) e add_theme_support de title-tag, html5 e post-thumbnails. Em tema existente, a skill só confere se faltam e avisa.",
