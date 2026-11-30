@@ -1,0 +1,22 @@
+#!/bin/sh
+# theme/dist/ entra no git com o driver "dist" (ver .gitattributes): depois de todo merge ele
+# está com a versão da main, não com a soma dos dois. Regerar aqui fecha o ciclo; sem isso, o
+# CSS/JS do outro lado sumiria em silêncio.
+#
+# Sem guard de "o que mudou": com o driver o dist do merge é idêntico ao da main, e comparar
+# com ORIG_HEAD dá vazio justo quando o rebuild é necessário. O build é rápido; rodar sempre.
+
+[ -d node_modules ] || {
+  echo "post-merge: node_modules não existe — rode npm ci && npm run build antes de commitar."
+  exit 0
+}
+
+npm run build --silent >/dev/null 2>&1 || {
+  echo "post-merge: o build falhou. Rode npm run build e resolva antes de seguir."
+  exit 0
+}
+
+if ! git diff --quiet -- theme/dist; then
+  echo "post-merge: theme/dist/ foi regerado e está diferente do que veio no merge."
+  echo "  Commite junto:  git add theme/dist && git commit -m 'build: regenera o dist após o merge'"
+fi

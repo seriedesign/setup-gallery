@@ -2,3 +2,11 @@
 
 # banco do Playground: binário, sem merge automático (conflito = escolher um lado, ver README)
 *.sqlite binary
+
+# theme/dist/ é gerado pelo `npm run build` e fica commitado, porque a produção puxa o tema
+# direto do git e não roda build. Minificado numa linha só, duas branches que mexam em CSS ou
+# JS sempre conflitam nele e resolver à mão não serve.
+# merge=dist: o merge nunca para em conflito aqui e fica com a versão da main; o hook
+# post-merge regera o dist com o src/ já somado. O driver é ligado pelo
+# scripts/instalar-hooks.mjs (`npm ci`): sem ele o atributo é ignorado. Nunca edite à mão.
+theme/dist/** merge=dist -diff
