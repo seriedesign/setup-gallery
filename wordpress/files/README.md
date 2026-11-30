@@ -22,7 +22,7 @@ Se a porta 9400 estiver ocupada (outro Playground aberto), troque o `--port` do 
 - `npm run dev:wp`: servidor WordPress com o tema montado
 - `npm run db:check` / `npm run db:fix`: conferem (e corrigem) se o banco pode ser commitado; ver "Banco de dados"
 - `npm run build`: build de produção em `theme/dist/`
-- `npm run lint` / `npm run format`: Biome (TS/CSS/JSON) e Prettier (PHP)
+- `npm run lint` / `npm run format`: Biome (TS/CSS/JSON) e Prettier (PHP); o `lint` também confere se o `theme/dist/` está em dia com o `src/`
 - `npm run typecheck`
 
 ## Estrutura
@@ -37,7 +37,7 @@ theme/             o tema; theme/dist/ é gerado pelo build e VAI para o git (ve
 
 A produção puxa o tema direto do git (WP Puller) e não roda build, então `theme/dist/` fica commitado. Rode `npm run build` e commite o `dist` junto com a mudança em `src/`. Nunca edite o `dist` à mão.
 
-- **Merge:** o `dist` é minificado, e duas branches que mexam em CSS ou JS sempre conflitam nele. O `.gitattributes` (`merge=dist`) faz o merge ficar com a versão da main sem parar em conflito, e o hook `.githooks/post-merge` regera o `dist` na sequência; commite o resultado (`build: regenera o dist após o merge`). O `npm ci` liga o driver; se clonou sem ele, rode `node scripts/instalar-hooks.mjs`.
+- **Merge:** o `dist` é minificado, e duas branches que mexam em CSS ou JS sempre conflitam nele. O `.gitattributes` (`merge=dist`) faz o merge ficar com a versão da main sem parar em conflito, e o hook `.githooks/post-merge` (ou o `post-rewrite`, no rebase) regera o `dist` na sequência; commite o resultado (`build: regenera o dist após o merge`). O `npm ci` liga o driver; se clonou sem ele, rode `node scripts/instalar-hooks.mjs`.
 - **`npm run lint`** roda o `scripts/check-dist.mjs` e reprova se o `dist` não bate com o `src/`. Merge feito no GitHub não roda hook, então é ele que pega o `dist` atrasado.
 
 ## Banco de dados
