@@ -17,7 +17,10 @@ add_action('init', function () {
 });
 
 add_filter('block_categories_all', function (array $categories) {
-    array_unshift($categories, ['slug' => '{{slug}}', 'title' => '{{nome}}']);
+    array_unshift($categories, [
+        'slug' => '{{slug}}',
+        'title' => '{{nome}}',
+    ]);
 
     return $categories;
 });
