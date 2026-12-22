@@ -92,9 +92,9 @@
   ],
   "verificar": [
     "npm install",
+    "npm run build",
     "npm run lint",
-    "npm run typecheck",
-    "npm run build"
+    "npm run typecheck"
   ],
   "notas": [
     "db/ e uploads/ são VERSIONADOS (todo dev parte do mesmo banco, SQLite do Playground, binário, sem merge): scripts/db-check.mjs e o .githooks/pre-commit só deixam commitar com o servidor parado, fora do modo WAL e sem login dentro. Se o projeto já tem pre-commit, acrescente a guarda do banco nele em vez de trocar.",

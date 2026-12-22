@@ -22,10 +22,12 @@ Antes de começar a tarefa, use a skill da Série A correspondente quando ela ex
 
 | Quando | Skill |
 |---|---|
-| Implementar ou ajustar tela a partir do Figma, "deixar 1:1", comparar fontes, espaçamentos e cores | `figma-1to1-comparison` (e `figma:figma-design-to-code` antes de ler o Figma) |
+| Comparar a tela pronta com o Figma, "deixar 1:1", fontes, espaçamentos e cores | `seriea-projeto:seriea-figma-1to1` (e `figma:figma-design-to-code` antes de ler o Figma) |
 | Migrar header, footer, seção ou página de outro site para o tema | `seriea-wordpress:seriea-wordpress-migration` |
+| Criar seção ou componente novo, sem origem para clonar | `seriea-wordpress:seriea-wordpress-component` |
 | Documentação de manutenção para o cliente | `seriea-wordpress:seriea-wordpress-docs` |
 | Fazer commit ("commita", "sobe isso") | `seriea-git:seriea-git-commit`: conventional commits em português, sem `Co-Authored-By`, commits pequenos por assunto |
-| Revisar uma alteração ou PR | `ponytail:ponytail-review` |
+| Push e pull request (nunca direto na `main`) | `seriea-git:seriea-git-pr` |
+| Qualquer outra dúvida de "qual skill uso" | `seriea-orchestrator:seriea-kit` |
 
 Se a skill não estiver instalada no ambiente, avise o usuário em vez de improvisar o processo dela.

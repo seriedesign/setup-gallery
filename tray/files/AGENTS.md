@@ -6,7 +6,7 @@ Instruções para agentes de IA (Claude Code e similares) neste repositório.
 
 Tema **Tray** de {{nome}}, mantido pela **Série A**. A fonte fica em `resources/` e o build sai em `theme/`. Leia o [README](README.md) para entender o build.
 
-- Nunca edite `theme/js/*` nem `theme/css/*` à mão: são gerados por `npm run build`. Edite em `resources/`.
+- Nunca edite à mão os arquivos que o build gera: `theme/js/<nome>.js` e `theme/css/<nome>.css` que têm fonte de mesmo nome em `resources/`. Edite a fonte e rode `npm run build`. Os outros arquivos dessas pastas são do próprio tema.
 - Os snippets `theme/elements/snippets/*-critical.html` também são gerados (a partir de `resources/scss/*-critical.scss`).
 - Novo CSS/JS por página: crie `resources/scss/<nome>.scss` ou `resources/js/<nome>.ts` na raiz da pasta. Parciais começam com `_`.
 - Não adicione webpack, Vite, Babel ou laravel-mix. O build é `build.mjs` (esbuild + sass).
@@ -21,9 +21,13 @@ Antes de começar a tarefa, use a skill da Série A correspondente quando ela ex
 
 | Quando | Skill |
 |---|---|
-| Implementar ou ajustar tela a partir do Figma, "deixar 1:1", comparar fontes, espaçamentos e cores | `figma-1to1-comparison` (e `figma:figma-design-to-code` antes de ler o Figma) |
+| Comparar a tela pronta com o Figma, "deixar 1:1", fontes, espaçamentos e cores | `seriea-projeto:seriea-figma-1to1` (e `figma:figma-design-to-code` antes de ler o Figma) |
+| Migrar header, footer, seção ou página de outro site para o tema | `seriea-tray:seriea-tray-migration` |
+| Criar seção ou componente novo, sem origem para clonar | `seriea-tray:seriea-tray-component` |
+| Documentação de manutenção para o cliente | `seriea-tray:seriea-tray-docs` |
 | Fazer commit ("commita", "sobe isso") | `seriea-git:seriea-git-commit`: conventional commits em português, sem `Co-Authored-By`, commits pequenos por assunto |
-| Auditoria de conversão, UX, performance ou acessibilidade da loja | `anthropic-skills:auditoria-cro-seriea` |
-| Revisar uma alteração ou PR | `ponytail:ponytail-review` |
+| Loja lenta, nota do PageSpeed | `seriea-tray:seriea-tray-pagespeed` |
+| Push e pull request (nunca direto na `main`) | `seriea-git:seriea-git-pr` |
+| Qualquer outra dúvida de "qual skill uso" | `seriea-orchestrator:seriea-kit` |
 
 Se a skill não estiver instalada no ambiente, avise o usuário em vez de improvisar o processo dela.

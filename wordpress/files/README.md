@@ -18,7 +18,7 @@ Se a porta 9400 estiver ocupada (outro Playground aberto), troque o `--port` do 
 
 ## Scripts
 
-- `npm run dev`: watch de TS/CSS
+- `npm run dev`: watch de TS/CSS e o servidor WordPress juntos (`dev:js`, `dev:css` e `dev:wp`)
 - `npm run dev:wp`: servidor WordPress com o tema montado
 - `npm run db:check` / `npm run db:fix`: conferem (e corrigem) se o banco pode ser commitado; ver "Banco de dados"
 - `npm run build`: build de produção em `theme/dist/`

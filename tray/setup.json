@@ -63,6 +63,8 @@
     "jQuery é global da Tray: não instale nem importe. O biome.json já declara $ e jQuery como globals.",
     "O build só grava saídas cujo conteúdo mudou: é de propósito, o tray watch sobe todo arquivo com data nova.",
     "Import que o laravel-mix resolvia e o esbuild não (alias, require de CSS) quebra o build: reporte o arquivo, não reescreva o código do tema sem pedir.",
+    "CSS importado dentro do JS (ex.: swiper/css) sai como theme/js/<nome>.css; o laravel-mix o injetava em runtime, então o layout precisa de um <link> novo e o .gitignore de uma linha.",
+    "O snippet crítico sai com o nome da entrada (<nome>-critical.html). Tema que vinha do mix pode incluir outro nome (ex.: sd-critical-style): confira cada {% element %} de snippet.",
     "Target es2020/safari15 (piso do Swiper 11). Sem polyfills automáticos."
   ]
 }

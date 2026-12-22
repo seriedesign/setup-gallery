@@ -3,7 +3,15 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!theme/dist", "!theme/assets", "!db", "!uploads", "!**/*.md"]
+    "includes": [
+      "**",
+      "!theme/dist",
+      "!theme/assets",
+      "!db",
+      "!uploads",
+      "!scripts/guardas",
+      "!**/*.md"
+    ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "linter": { "enabled": true, "rules": { "preset": "recommended" } },
